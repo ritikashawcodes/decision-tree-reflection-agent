@@ -1,0 +1,81 @@
+id	parentId	type	text	options	target	signal
+START	null	start	Hey. Long day? Take just 5 minutes for yourself. Let's walk through it together.			
+
+A1_OPEN	START	question	Before we dig in — how are you walking in the door right now?	Tired but satisfied|Still buzzing with energy|Relieved it's over|Heavy and drained		
+
+A1_D1	A1_OPEN	decision		answer=Tired but satisfied|Still buzzing with energy:A1_Q6;answer=Relieved it's over|Heavy and drained:A1_Q6		
+
+A1_Q6	A1_D1	question	You made a mistake at work today. Nobody has noticed yet. What actually goes through your mind?	I own it immediately — better to fix it now than explain it later|I stay quiet and wait — maybe it won't matter|I quietly fix it myself without telling anyone|I ask a trusted teammate what they'd do		
+
+A1_D_Q6	A1_Q6	decision		answer=I own it immediately — better to fix it now than explain it later|I ask a trusted teammate what they'd do:A1_Q4_HIGH;answer=I stay quiet and wait — maybe it won't matter|I quietly fix it myself without telling anyone:A1_Q4_LOW		
+
+A1_Q4_HIGH	A1_D_Q6	question	You put everything into a piece of work. Then you were told it needs changes. What happened first?	I defended it — I genuinely believed it was right|I asked what specifically wasn't working and started fresh|I asked teammates what they thought before responding|I made the changes quietly — disagreed but didn't say so		
+
+A1_Q4_LOW	A1_D_Q6	question	You put everything into a piece of work. Then you were told it needs changes. What did you do?	I defended it — I genuinely believed it was right|I asked what specifically wasn't working and started fresh|I asked teammates what they thought before responding|I made the changes quietly — disagreed but didn't say so		
+
+A1_D_Q4_HIGH	A1_Q4_HIGH	decision		answer=I asked what specifically wasn't working and started fresh|I asked teammates what they thought before responding:A1_R_INT1;answer=I defended it — I genuinely believed it was right:A1_R_INT2;answer=I made the changes quietly — disagreed but didn't say so:A1_R_INT3		
+
+A1_D_Q4_LOW	A1_Q4_LOW	decision		answer=I asked what specifically wasn't working and started fresh|I asked teammates what they thought before responding:A1_R_RECOVER;answer=I defended it — I genuinely believed it was right|I made the changes quietly — disagreed but didn't say so:A1_R_EXT1		
+
+A1_R_INT1	A1_D_Q4_HIGH	reflection	You didn't just accept feedback — you went looking for what was actually wrong. That's the difference between someone who grows and someone who just complies. You chose growth.			axis1:internal
+A1_R_INT2	A1_D_Q4_HIGH	reflection	You stood your ground — and that takes something real. The question worth sitting with tonight: was it about the work being right, or about not wanting to be wrong? Both are human. Only one moves you forward.			axis1:internal
+A1_R_INT3	A1_D_Q4_HIGH	reflection	You made the changes without saying what you actually thought. That kept things smooth — but it also kept you invisible. Your perspective had value. It deserved to be heard.			axis1:external
+A1_R_EXT1	A1_D_Q4_LOW	reflection	Two hard things in one day — a mistake you didn't own, and feedback you deflected. That's a heavy load to carry silently. Tomorrow, one honest conversation could make both feel lighter.			axis1:external
+A1_R_RECOVER	A1_D_Q4_LOW	reflection	Even when the day pushed back, you leaned in instead of away. That shift — from avoiding to engaging — is exactly where confidence quietly gets built. One day at a time.			axis1:internal
+
+BRIDGE_1_2_A	A1_R_INT1	bridge	You showed up honestly for yourself today. Now let's look at how you showed up for the people around you.		A2_Q7	
+BRIDGE_1_2_B	A1_R_INT2	bridge	You held your ground today. Now — how did you show up for the people around you?		A2_Q7	
+BRIDGE_1_2_C	A1_R_INT3	bridge	You kept a lot inside today. Let's see what that looked like from the outside — how you showed up for others.		A2_Q7	
+BRIDGE_1_2_D	A1_R_EXT1	bridge	It was a tough day internally. Let's see how that translated into how you treated the people around you.		A2_Q7	
+BRIDGE_1_2_E	A1_R_RECOVER	bridge	You found your footing today. Now let's look at how you showed up for others while doing that.		A2_Q7	
+
+A2_Q7	BRIDGE_1_2_A	question	You did most of the work on a team project. Credit was split equally anyway. What do you do?	I bring it up privately — my manager should know the real contribution|I let it go — finishing the project WAS my job, credit doesn't change that|I raise the capacity issue — we need better work distribution next time|I stay silent — bringing it up might make me look petty		
+
+A2_D_Q7	A2_Q7	decision		answer=I let it go — finishing the project WAS my job, credit doesn't change that|I raise the capacity issue — we need better work distribution next time:A2_Q3;answer=I bring it up privately — my manager should know the real contribution|I stay silent — bringing it up might make me look petty:A2_Q1		
+
+A2_Q3	A2_D_Q7	question	You noticed a teammate making a clear mistake today. Be honest — what did you actually do?	I corrected them directly in the moment|I quietly did it myself instead of telling them|I took time to explain so they'd get it right next time|I stayed silent — didn't want to make it awkward		
+
+A2_D_Q3	A2_Q3	decision		answer=I corrected them directly in the moment|I took time to explain so they'd get it right next time:A2_R_STRONG1;answer=I quietly did it myself instead of telling them:A2_R_STRONG2;answer=I stayed silent — didn't want to make it awkward:A2_R_WEAK1		
+
+A2_Q1	A2_D_Q7	question	Your work went unnoticed today. What actually happened inside you?	I spoke up and asked for feedback|I reflected on what I could do better|I felt frustrated but kept it to myself|I quietly waited for someone to notice		
+
+A2_D_Q1	A2_Q1	decision		answer=I spoke up and asked for feedback|I reflected on what I could do better:A2_R_CONTRIB1;answer=I felt frustrated but kept it to myself|I quietly waited for someone to notice:A2_R_ENTITLE1		
+
+A2_R_STRONG1	A2_D_Q3	reflection	You saw a gap and filled it — not for credit, but because it needed doing. That's the kind of teammate people quietly depend on. They may never say it. But they notice.			axis2:contribution
+A2_R_STRONG2	A2_D_Q3	reflection	You fixed the problem — but in a way that kept your teammate in the dark. They'll make the same mistake again. Real help means giving someone the chance to learn, not just removing the problem for them.			axis2:contribution
+A2_R_WEAK1	A2_D_Q3	reflection	You stayed silent to keep the peace. That's considerate — but it's also a quiet way of giving up on them. The most respectful thing you can do for a teammate is trust them enough to be honest.			axis2:entitlement
+A2_R_CONTRIB1	A2_D_Q1	reflection	You turned invisibility into information. That's not easy when the ego is involved. Asking for feedback instead of waiting for applause — that's the move that actually makes the work better over time.			axis2:contribution
+A2_R_ENTITLE1	A2_D_Q1	reflection	Waiting to be seen is exhausting — and it rarely works. The frustration is completely real. But the more energy that goes into the recognition gap, the less there is for the work that closes it.			axis2:entitlement
+
+BRIDGE_2_3_A	A2_R_STRONG1	bridge	You showed up for your team today. Now let's zoom out one last time — how wide was your lens?		A3_Q5	
+BRIDGE_2_3_B	A2_R_STRONG2	bridge	You acted for others — even if the method could've been better. Let's zoom out one more time.		A3_Q5	
+BRIDGE_2_3_C	A2_R_WEAK1	bridge	Let's step back from team dynamics — and look at how you connected with people more broadly today.		A3_Q5	
+BRIDGE_2_3_D	A2_R_CONTRIB1	bridge	You turned a frustrating moment into self-reflection. Now let's see how wide that reflection actually went.		A3_Q5	
+BRIDGE_2_3_E	A2_R_ENTITLE1	bridge	Let's end by zooming out — past the credit, past the tasks. How much of today was about you, and how much was about others?		A3_Q5	
+
+A3_Q5	BRIDGE_2_3_A	question	You've explained something to someone three times. They still look completely lost. What do you actually do?	I stop and try a totally different approach — analogy, sketch, real example|I slow down and simplify just the single core part|I wrap it up politely — maybe they need to look it up first|I keep going — repetition eventually clicks for most people		
+
+A3_D_Q5	A3_Q5	decision		answer=I stop and try a totally different approach — analogy, sketch, real example|I slow down and simplify just the single core part:A3_Q2_WIDE;answer=I wrap it up politely — maybe they need to look it up first|I keep going — repetition eventually clicks for most people:A3_Q2_SELF		
+
+A3_Q2_WIDE	A3_D_Q5	question	When your team was around today, what was your natural default?	I checked in on how others were doing|I watched and tried to learn something from them|I focused on my own work and kept to myself|I felt like I was on a different wavelength from everyone		
+
+A3_Q2_SELF	A3_D_Q5	question	When your team was around today, what was your natural default?	I focused on my own work and kept to myself|I felt like I was on a different wavelength from everyone|I checked in on how others were doing|I watched and tried to learn something from them		
+
+A3_D_Q2_WIDE	A3_Q2_WIDE	decision		answer=I checked in on how others were doing|I watched and tried to learn something from them:A3_R_WIDE1;answer=I focused on my own work and kept to myself|I felt like I was on a different wavelength from everyone:A3_R_WIDE2		
+
+A3_D_Q2_SELF	A3_Q2_SELF	decision		answer=I focused on my own work and kept to myself|I felt like I was on a different wavelength from everyone:A3_R_SELF1;answer=I checked in on how others were doing|I watched and tried to learn something from them:A3_R_SELF2		
+
+A3_R_WIDE1	A3_D_Q2_WIDE	reflection	You kept people in your peripheral vision all day — not as a distraction, but as a compass. That's rare. Most people shrink their world when things get hard. You kept yours open.			axis3:others
+A3_R_WIDE2	A3_D_Q2_WIDE	reflection	You adapt when someone needs you to — and then you go quiet. That balance between presence and focus is actually quite steady. You're more connected than you might give yourself credit for.			axis3:others
+A3_R_SELF1	A3_D_Q2_SELF	reflection	Today the world was mostly you and your tasks. That's not a failure — sometimes that IS survival mode. The question is whether it's a choice or just a default. Worth knowing the difference.			axis3:self
+A3_R_SELF2	A3_D_Q2_SELF	reflection	You were mostly in your own lane — but you managed to look up for someone today. That flicker of awareness is the thread. Tomorrow, pull it just a little more.			axis3:self
+
+SUMMARY_WIDE1	A3_R_WIDE1	summary	Today you showed up honestly, pushed back on work that needed it, and kept your teammates in view even when things got hard. Not a perfect day. But a full one. The kind that quietly compounds.			
+SUMMARY_WIDE2	A3_R_WIDE2	summary	You navigated today with more steadiness than you probably noticed. You adapted, you contributed, and you stayed connected — even quietly. That kind of consistency is what careers are actually built on.			
+SUMMARY_SELF1	A3_R_SELF1	summary	Today was a tight, internal day. You got through it — and that matters. But somewhere in there you also made some real choices about honesty and accountability. Those choices are still sitting with you. Let them.			
+SUMMARY_SELF2	A3_R_SELF2	summary	You were mostly in your own world today — but not entirely. There were moments where you reached out, even slightly. Those moments are the ones worth growing. Tomorrow, see if you can find one more.			
+
+END_1	SUMMARY_WIDE1	end	Good evening. Go rest. You earned it.			
+END_2	SUMMARY_WIDE2	end	That's a wrap. Same question tomorrow, different you.			
+END_3	SUMMARY_SELF1	end	That's it for tonight. Sleep on it — something usually shifts.			
+END_4	SUMMARY_SELF2	end	Done for today. See you tomorrow.			
