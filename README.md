@@ -60,14 +60,14 @@ Final summary is based on dominant signals.
 ## 🚀 Run the Project
 
 ```bash
-cd assignment
+cd decision-tree-reflection-agent
 python agent/agent.py
 ```
 
 **Required structure:**
 
 ```
-/assignment
+/decision-tree-reflection-agent
 ├── /tree/reflection-tree.tsv
 ├── /agent/agent.py
 └── README.md
